@@ -1,88 +1,70 @@
-import * as React from 'react';
-import Timeline from '@mui/lab/Timeline';
-import TimelineItem from '@mui/lab/TimelineItem';
-import TimelineSeparator from '@mui/lab/TimelineSeparator';
-import TimelineConnector from '@mui/lab/TimelineConnector';
-import TimelineContent from '@mui/lab/TimelineContent';
-import TimelineDot from '@mui/lab/TimelineDot';
-import Typography from '@mui/material/Typography';
-import './MyTimeline.css'
+import React from 'react';
+import { Container } from 'react-bootstrap';
+import './MyTimeline.css';
+
+const EXPERIENCES = [
+  {
+    company: 'AIA Financial',
+    role: 'Application Engineer Java',
+    period: 'Mar 2024 - Present',
+    current: true,
+  },
+  {
+    company: 'TOG Indonesia',
+    role: 'Fullstack Developer',
+    period: 'Jan 2024 - Feb 2024',
+    current: false,
+  },
+  {
+    company: 'TOG Indonesia',
+    role: 'Frontend Developer',
+    period: 'Nov 2022 - Dec 2023',
+    current: false,
+  },
+  {
+    company: 'Bitozen Technology',
+    role: 'Fullstack Developer',
+    period: 'Jun 2021 - Oct 2022',
+    current: false,
+  },
+  {
+    company: 'Bootcamp Java',
+    role: 'Java Software Engineering Trainee',
+    period: 'Feb 2021',
+    current: false,
+  },
+];
 
 export default function MyTimeline() {
   return (
-    <Timeline id="experience" position="alternate-reverse">
-      <h1 className='title-timeline'>Experience</h1>
-      <TimelineItem>
-        <TimelineSeparator>
-          <TimelineConnector />
-          <TimelineDot variant="outlined" style={{color : 'black'}} />
-          <TimelineConnector />
-        </TimelineSeparator>
-        <TimelineContent sx={{ py: '12px', px: 2 }}>
-          <Typography variant="h6" component="span" style={{color: "#254336"}}>
-            Bootcamp Java
-          </Typography>
-          <Typography>Feb 2021</Typography>
-        </TimelineContent>
-      </TimelineItem>
-      <TimelineItem>
-        <TimelineSeparator>
-          <TimelineConnector />
-          <TimelineDot variant="outlined" color="primary" />
-          <TimelineConnector />
-        </TimelineSeparator>
-        <TimelineContent sx={{ py: '12px', px: 2 }} >
-          <Typography variant="h6" component="span" style={{color: "#059212"}}>
-            Bitozen Technology
-          </Typography>
-          <Typography>Fullstack Developer</Typography>
-          <Typography>Juni 2021 - Oct 2022</Typography>
-        </TimelineContent>
-      </TimelineItem>
-      <TimelineItem>
-        <TimelineSeparator>
-          <TimelineConnector />
-          <TimelineDot variant="outlined" color="secondary">
-          </TimelineDot>
-          <TimelineConnector />
-        </TimelineSeparator>
-        <TimelineContent sx={{ py: '12px', px: 2 }}>
-          <Typography variant="h6" component="span" style={{color: "#3FA2F6"}}>
-            TOG Indonesia
-          </Typography>
-          <Typography>Frontend Developer</Typography>
-          <Typography>Nov 2022 - Des 2023</Typography>
-        </TimelineContent>
-      </TimelineItem>
-      <TimelineItem>
-        <TimelineSeparator>
-          <TimelineConnector />
-          <TimelineDot variant="outlined" color="primary" />
-          <TimelineConnector />
-        </TimelineSeparator>
-        <TimelineContent sx={{ py: '12px', px: 2 }}>
-          <Typography variant="h6" component="span" style={{color: "#3FA2F6"}}>
-            TOG Indonesia
-          </Typography>
-          <Typography>Fullstack Developer</Typography>
-          <Typography>Jan 2024 - Feb 2024</Typography>
-        </TimelineContent>
-      </TimelineItem>
-      <TimelineItem>
-        <TimelineSeparator>
-          <TimelineConnector />
-          <TimelineDot variant="outlined" color="secondary">
-          </TimelineDot>
-          <TimelineConnector />
-        </TimelineSeparator>
-        <TimelineContent sx={{ py: '12px', px: 2 }}>
-          <Typography variant="h6" component="span" style={{color: "red"}}>
-            AIA Financial
-          </Typography>
-          <Typography>Application Engineer Java</Typography>
-          <Typography>Marc 2024 - Present</Typography>
-        </TimelineContent>
-      </TimelineItem>
-    </Timeline>
+    <section id="experience" className="hacker-section">
+      <Container>
+        <div className="section-header">
+          <span className="section-tag">02 // EXPERIENCE_LOG</span>
+          <h2 className="section-title">
+            Work <span>Experience</span>
+          </h2>
+          <div className="section-divider" />
+        </div>
+
+        <div className="hacker-timeline">
+          {EXPERIENCES.map((exp, idx) => (
+            <div
+              key={`${exp.company}-${idx}`}
+              className={`timeline-entry ${exp.current ? 'is-current' : ''}`}
+            >
+              <span className="timeline-node" aria-hidden="true" />
+              <div className="timeline-card">
+                <div className="timeline-meta">
+                  <h3 className="timeline-company">{exp.company}</h3>
+                  <span className="timeline-date">[{exp.period}]</span>
+                </div>
+                <p className="timeline-role">&gt; {exp.role}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </section>
   );
 }

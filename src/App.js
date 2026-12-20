@@ -1,24 +1,26 @@
-
+import React from 'react';
 import './App.css';
-import Home from './components/Pages/Home/Home';
+import MatrixRain from './components/Common/MatrixRain';
 import NavBot from './components/Pages/NavBot/NavBoot';
-import Project from './components/Pages/Project/Project';
+import Home from './components/Pages/Home/Home';
 import About from './components/Pages/About/About';
 import MyTimeline from './components/Pages/Timeline/MyTimeline';
+import Project from './components/Pages/Project/Project';
 import Footer from './components/Pages/Footer/Footer';
-
-
 
 function App() {
   return (
-    <>
+    <div className="app-wrapper">
+      <MatrixRain />
       <NavBot />
-      <Home />
-      <About />
-      <MyTimeline/>
-      <Project />
-      <Footer/>
-    </>
+      <main>
+        <Home />
+        <About />
+        <MyTimeline />
+        <Project />
+      </main>
+      <Footer />
+    </div>
   );
 }
 

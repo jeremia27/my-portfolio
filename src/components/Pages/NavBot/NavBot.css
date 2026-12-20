@@ -1,5 +1,97 @@
+.hacker-navbar {
+  background: rgba(3, 9, 5, 0.9) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 12px 0;
+  z-index: 100;
+}
+
+.hacker-brand {
+  font-family: var(--font-mono);
+  font-size: 1.25rem !important;
+  font-weight: 800;
+  color: var(--accent-green) !important;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-shadow: 0 0 12px rgba(0, 255, 65, 0.45);
+}
+
+.brand-cursor {
+  display: inline-block;
+  width: 9px;
+  height: 18px;
+  background-color: var(--accent-green);
+  box-shadow: 0 0 8px var(--accent-green);
+  animation: cursorBlink 1s step-end infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.hacker-nav-link {
+  font-family: var(--font-mono);
+  font-size: 0.86rem !important;
+  font-weight: 500;
+  color: var(--text-secondary) !important;
+  margin-left: 18px;
+  position: relative;
+  transition: color 0.25s ease, text-shadow 0.25s ease !important;
+  padding: 6px 4px !important;
+  letter-spacing: 0.04em;
+}
+
+.hacker-nav-link .nav-index {
+  color: var(--accent-green);
+  margin-right: 5px;
+  font-weight: 700;
+}
+
+.hacker-nav-link:hover,
+.hacker-nav-link:focus {
+  color: var(--accent-green) !important;
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+}
+
+.hacker-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-green);
+  box-shadow: 0 0 10px var(--accent-green);
+  transition: width 0.25s ease;
+}
+
+.hacker-nav-link:hover::after {
+  width: 100%;
+}
+
+.hacker-navbar .navbar-toggler {
+  border-color: var(--border-subtle);
+}
+
+.hacker-navbar .navbar-toggler:focus {
+  box-shadow: 0 0 0 2px rgba(0, 255, 65, 0.35);
+}
+
 @media (max-width: 991px) {
-    .nav-collapse {
-        flex-direction: column;
-    }
+  .hacker-navbar {
+    padding: 10px 0;
+  }
+
+  .hacker-nav-link {
+    margin-left: 0;
+    padding: 12px 4px !important;
+  }
+
+  .hacker-navbar .navbar-collapse {
+    padding-top: 8px;
+  }
 }

@@ -1,50 +1,80 @@
-import React, { useEffect, useState } from 'react'
-import Image from 'react-bootstrap/Image';
-import Profile from '../../Assets/myphoto2.png';
+import React, { useEffect, useState } from 'react';
+import Container from 'react-bootstrap/Container';
+import HackerAvatar from './HackerAvatar';
 import './Home.css';
 
+const ROLES = [
+  'FULLSTACK_SOFTWARE_ENGINEER',
+  'APPLICATION_ENGINEER_JAVA',
+  'FRONTEND_DEVELOPER_REACTJS',
+  'CYBERSECURITY_ENTHUSIAST',
+];
+
 export default function Home() {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayText, setDisplayText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
 
-    const text = "Frontend Developer React.js";
-    const [displayText, setDisplayText] = useState('');
+  useEffect(() => {
+    const currentRole = ROLES[roleIndex];
+    const typingSpeed = isDeleting ? 45 : 80;
 
-    useEffect(() => {
-        let currentIndex = 0;
-        const timer = setInterval(() => {
-          if (currentIndex <= text.length) {
-            setDisplayText(text.slice(0, currentIndex));
-            currentIndex++;
-          } else {
-            clearInterval(timer);
-          }
-        }, 100); // Sesuaikan dengan kecepatan yang Anda inginkan
-    
-        return () => {
-          clearInterval(timer);
-        };
-      }, []);
-    return (
-        <div className='about-container'>
+    const timer = setTimeout(() => {
+      if (!isDeleting && displayText.length < currentRole.length) {
+        setDisplayText(currentRole.slice(0, displayText.length + 1));
+      } else if (!isDeleting && displayText.length === currentRole.length) {
+        setTimeout(() => setIsDeleting(true), 1500);
+      } else if (isDeleting && displayText.length > 0) {
+        setDisplayText(currentRole.slice(0, displayText.length - 1));
+      } else if (isDeleting && displayText.length === 0) {
+        setIsDeleting(false);
+        setRoleIndex((prev) => (prev + 1) % ROLES.length);
+      }
+    }, typingSpeed);
 
-            <div className='content-profile'>
-                <p className='section-txt-p1'>Hello, I'm</p>
-                <h1 className='title-home'>Jeremia</h1>
-                <p className='section-txt-p2 typing-text'>{displayText}</p>
-                {/* <div className='btn-container'>
-                    <button className='btn btn-color-1'>
-                        Download CV
-                    </button>
-                    <button className='btn btn-color-2'>
-                        Contact Info
-                    </button>
-                </div> */}
+    return () => clearTimeout(timer);
+  }, [displayText, isDeleting, roleIndex]);
+
+  return (
+    <section id="home" className="hero-section">
+      <Container>
+        <div className="hero-grid">
+          <div className="hero-content">
+            <div className="status-badge">
+              <span className="status-dot" />
+              STATUS: SECURE // RECON_MODE: ACTIVE
             </div>
-            <div className='content-img'>
-                <Image roundedCircle src={Profile} style={{
-                    width: '275px',
-                    height: '275px',
-                }} />
+
+            <p className="hero-prompt">root@jeremia:~# whoami</p>
+            <h1 className="hero-name">JEREMIA SIBARANI</h1>
+
+            <div className="hero-role-wrapper">
+              <span>&gt;_</span>
+              <span>
+                {displayText}
+                <span className="typing-cursor" aria-hidden="true" />
+              </span>
             </div>
+
+            <p className="hero-summary">
+              Building bulletproof web applications and enterprise software architectures with
+              Java, Spring Boot, and React.js — focused on secure development, clean modular code,
+              performance, and robust L2 operational support.
+            </p>
+
+            <div className="hero-actions">
+              <a href="#project" className="hacker-btn-primary">
+                [ ACCESS_PROJECTS ]
+              </a>
+              <a href="#contact" className="hacker-btn-outline">
+                [ RECON_CONTACT ]
+              </a>
+            </div>
+          </div>
+
+          <HackerAvatar />
         </div>
-    )
+      </Container>
+    </section>
+  );
 }

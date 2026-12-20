@@ -1,5 +1,114 @@
-.title-timeline {
-    text-align: center;
-    margin-top: 160px;
-    margin-bottom:  100px;
+.hacker-timeline {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  padding-left: 36px;
+}
+
+.hacker-timeline::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent-green), rgba(0, 255, 65, 0.2));
+}
+
+.timeline-entry {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.timeline-entry:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-node {
+  position: absolute;
+  left: -32px;
+  top: 22px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 2px solid var(--accent-green);
+  box-shadow: 0 0 12px rgba(0, 255, 65, 0.6);
+}
+
+.timeline-entry.is-current .timeline-node {
+  background: var(--accent-green);
+  box-shadow: 0 0 18px var(--accent-green);
+}
+
+.timeline-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 22px 26px;
+  backdrop-filter: blur(8px);
+  transition: all 0.25s ease;
+}
+
+.timeline-card:hover {
+  border-color: var(--accent-green);
+  background: var(--bg-card-hover);
+  transform: translateX(6px);
+  box-shadow: var(--shadow-green);
+}
+
+.timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.timeline-date {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-green);
+  background: rgba(0, 255, 65, 0.09);
+  padding: 3px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 255, 65, 0.35);
+}
+
+.timeline-company {
+  font-family: var(--font-mono);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.timeline-role {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin: 4px 0 0;
+}
+
+@media (max-width: 575px) {
+  .hacker-timeline {
+    padding-left: 28px;
+  }
+
+  .hacker-timeline::before {
+    left: 7px;
+  }
+
+  .timeline-node {
+    left: -28px;
+  }
+
+  .timeline-card {
+    padding: 18px;
+  }
+
+  .timeline-meta {
+    align-items: flex-start;
+  }
 }

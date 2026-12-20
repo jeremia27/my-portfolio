@@ -1,30 +1,152 @@
-.title-experience1 {
-    text-align: center;
-    margin-top: 140px;
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: clamp(28px, 4vw, 40px);
 }
 
-.card-experience{
-    transition: all .3s;
-    cursor: pointer;
+.filter-btn {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: all 0.25s ease;
 }
 
-.card-experience:hover{
-    margin-top: -30px;
-    
+.filter-btn:hover {
+  color: var(--accent-green);
+  border-color: var(--accent-green);
 }
 
-
-/* CSS untuk perangkat mobile (lebar layar kurang dari 768px) */
-@media (max-width: 767px) {
-  /* Atur gaya CSS untuk perangkat mobile di sini */
+.filter-btn.active {
+  background: var(--accent-green);
+  color: #030905;
+  border-color: var(--accent-green);
+  box-shadow: 0 0 16px rgba(0, 255, 65, 0.45);
 }
 
-/* CSS untuk tablet (lebar layar antara 768px dan 1023px) */
-@media (min-width: 768px) and (max-width: 1023px) {
-  /* Atur gaya CSS untuk tablet di sini */
+.hacker-project-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(8px);
 }
 
-/* CSS untuk desktop (lebar layar 1024px ke atas) */
-@media (min-width: 1024px) {
-  /* Atur gaya CSS untuk desktop di sini */
+.hacker-project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent-green) !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), var(--shadow-green);
+}
+
+.project-img-wrapper {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  background: #040d07;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.project-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.86) contrast(1.06);
+  transition: transform 0.4s ease, filter 0.3s ease;
+}
+
+.hacker-project-card:hover .project-img-wrapper img {
+  transform: scale(1.06);
+  filter: brightness(1) contrast(1.08);
+}
+
+.project-category-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(3, 9, 5, 0.92);
+  color: var(--accent-green);
+  border: 1px solid var(--accent-green);
+  padding: 3px 9px;
+  border-radius: 3px;
+}
+
+.project-body {
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-client {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent-green);
+  margin-bottom: 6px;
+  letter-spacing: 0.03em;
+}
+
+.project-title {
+  font-family: var(--font-mono);
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.project-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.project-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-green);
+  background: rgba(0, 255, 65, 0.08);
+  border: 1px solid rgba(0, 255, 65, 0.25);
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+@media (max-width: 575px) {
+  .project-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-btn {
+    width: 100%;
+  }
+
+  .project-img-wrapper {
+    height: 180px;
+  }
+
+  .project-body {
+    padding: 18px;
+  }
 }
